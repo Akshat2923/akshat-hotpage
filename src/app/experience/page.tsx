@@ -610,6 +610,7 @@ export default function Page() {
                   }}
                 />
               </a>
+              {/* Hidden for privacy: SharePoint link exposes school email.
               <a
                 target="_blank"
                 href="https://buckeyemailosu-my.sharepoint.com/:v:/g/personal/saladi_4_buckeyemail_osu_edu/EZ1Jvype4eBBpjJs5v_noRsB-pdTNE6Dhimh-AqbRrYhng?e=8fO6PJ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
@@ -623,6 +624,7 @@ export default function Page() {
                   }}
                 />
               </a>
+              */}
             </CardContent>
             <CardFooter className="flex flex-wrap gap-2 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:scale-95 active:shadow-inner">
               <Badge>Kotlin</Badge>
@@ -641,6 +643,7 @@ export default function Page() {
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
+              {/* Hidden for privacy: SharePoint link exposes school email.
               <a
                 target="_blank"
                 href="https://buckeyemailosu-my.sharepoint.com/:v:/g/personal/saladi_4_buckeyemail_osu_edu/EXGnVKlRiotAmqd7Myp0TRoB7KvU6mkhhF7bAoMZEJDS2g?e=arvF9H&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
@@ -654,6 +657,7 @@ export default function Page() {
                   }}
                 />
               </a>
+              */}
               <Dialog>
                 <DialogTrigger asChild>
                   <PhotoIcon
@@ -701,6 +705,7 @@ export default function Page() {
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
+              {/* Hidden for privacy: SharePoint link exposes school email.
               <a
                 target="_blank"
                 href="https://buckeyemailosu-my.sharepoint.com/:v:/g/personal/saladi_4_buckeyemail_osu_edu/EXGnVKlRiotAmqd7Myp0TRoB7KvU6mkhhF7bAoMZEJDS2g?e=arvF9H&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
@@ -714,6 +719,7 @@ export default function Page() {
                   }}
                 />
               </a>
+              */}
             </CardContent>
             <CardFooter className="flex flex-wrap gap-2">
               <Badge>Arduino Kit</Badge>

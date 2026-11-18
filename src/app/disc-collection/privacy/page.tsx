@@ -21,12 +21,12 @@ export default function DiscCollectionPrivacyPage() {
       <div className="space-y-1">
         <H1>Privacy Policy</H1>
         <p className="text-sm text-muted-foreground">
-          Disc Collection — Last updated: November 5, 2026
+          Disc Collection — Last updated: November 16, 2026
         </p>
       </div>
 
       <p className="text-muted-foreground">
-        Disc Collection turns photos of your games and movies into 3D cases and
+        Disc Collection turns photos of your games, movies and music into 3D cases and
         keeps a log of your collection. This policy explains what data the app
         uses, where it is stored, and what becomes public if you choose to
         display a case in the Gallery. The short version: your collection is
@@ -36,7 +36,9 @@ export default function DiscCollectionPrivacyPage() {
         review unless you turn that off, shown under a collector number, or a
         Collector Tag if you choose one. When you heart a case, or
         mark one as yours, other people using the app can see that you want or
-        own it, under that same number or tag, never your real name.
+        own it, under that same number or tag, never your real name. The same
+        goes for becoming a Regular at someone&apos;s shelf: they can see that
+        you did.
       </p>
 
       <div className="space-y-2">
@@ -52,12 +54,12 @@ export default function DiscCollectionPrivacyPage() {
         <p className="text-muted-foreground">
           Disc Collection uses what you create in the app: photos of your cases,
           titles, platforms and formats, release years, scores out of 10, hours
-          played, runtimes, directors, whether you finished or watched
-          something, written reviews and whether a displayed review contains
+          played, runtimes, directors, artists, whether you finished, watched
+          or listened to something, written reviews and whether a displayed review contains
           spoilers, your wish list (the title and platform or format of cases
           you heart in the Gallery, and whether you have checked them off), the
           cases you mark as owned in the Gallery while they wait to be
-          captured, and
+          captured, the collectors whose shelves you&apos;re a Regular at, and
           app settings such as sort order.
         </p>
         <p className="text-muted-foreground">
@@ -79,6 +81,12 @@ export default function DiscCollectionPrivacyPage() {
           Photos are cropped and flattened to the shape of the case on your
           device. They are saved as part of your collection and are not uploaded
           anywhere unless you display that case in the Gallery.
+        </p>
+        <p className="text-muted-foreground">
+          When you view a case or a shelf in augmented reality, the app uses
+          the camera through Apple&apos;s ARKit to place it in your room. The
+          camera feed is processed on your device and is not saved or sent
+          anywhere.
         </p>
       </div>
 
@@ -110,7 +118,8 @@ export default function DiscCollectionPrivacyPage() {
           to you, and the developer has no access to it.
         </p>
         <p className="text-muted-foreground">
-          The collectors you block and the Gallery posts you report are kept in
+          The collectors you block, the Gallery posts you report and the
+          shelves you&apos;re a Regular at are kept in
           iCloud&apos;s key-value storage, so they apply on all your devices.
           These are also private to your iCloud account.
         </p>
@@ -127,8 +136,9 @@ export default function DiscCollectionPrivacyPage() {
           which is stored in CloudKit&apos;s public database and can be seen by
           anyone using the app: the case&apos;s photos (at a reduced
           resolution), rendered pictures of the 3D case and of its spine, its title, kind,
-          platform or format, release year, hours played or runtime, director,
-          whether it is finished or watched, and its number in your collection.
+          platform or format, release year, hours played or runtime, director
+          or artist, whether it is finished, watched or listened to, and its
+          number in your collection.
         </p>
         <p className="text-muted-foreground">
           Your review, meaning your score and anything you have written, is
@@ -164,9 +174,11 @@ export default function DiscCollectionPrivacyPage() {
           beyond what a post already shows.
         </p>
         <p className="text-muted-foreground">
-          Search looks through the Gallery by title. The words you type are sent
-          to CloudKit to find matching posts, the same way browsing the Gallery
-          asks it for posts. The app keeps recent searches in memory for a
+          Search looks through the Gallery by title, and finds collectors by
+          the start of their Collector Tag. Collector numbers are never
+          searched, so only collectors with a tag can be found this way. The
+          words you type are sent to CloudKit to find matching posts and tags,
+          the same way browsing the Gallery asks it for posts. The app keeps recent searches in memory for a
           couple of minutes and never saves them, and the developer does not
           receive them. Your own collection is searched on your device.
         </p>
@@ -189,7 +201,7 @@ export default function DiscCollectionPrivacyPage() {
       <div className="space-y-2">
         <H2>Collector Tags</H2>
         <p className="text-muted-foreground">
-          A Collector Tag is an optional name you choose in Settings, such as
+          A Collector Tag is an optional name you choose in your profile, such as
           &ldquo;#retro_rhea&rdquo;. Without one, you appear as your collector
           number. A tag is public: anyone using the app sees it in place of your
           collector number on the cases you display, in reactions, and on your
@@ -244,14 +256,39 @@ export default function DiscCollectionPrivacyPage() {
       </div>
 
       <div className="space-y-2">
+        <H2>Regulars</H2>
+        <p className="text-muted-foreground">
+          You can become a Regular at another collector&apos;s shelf, to see
+          what they put on display. The collectors you&apos;re a Regular at are
+          kept in your own iCloud, as described above.
+        </p>
+        <p className="text-muted-foreground">
+          If you are signed in to iCloud, becoming a Regular also stores a small
+          record in CloudKit&apos;s public database, so the collector can see
+          you in their Regulars, be told they have a new Regular, and become a
+          Regular back. The record contains the opaque identifier of the
+          collector, whether it is still on, and, like every CloudKit record,
+          the opaque identifier of your iCloud account. It contains no name,
+          email address or other contact information.
+        </p>
+        <p className="text-muted-foreground">
+          A collector sees their Regulars by Collector Tag or collector number,
+          never a real name, and the app never shows how many Regulars anyone
+          has. Stopping being a Regular turns the record off. Blocking a
+          collector also stops you being a Regular at their shelf.
+        </p>
+      </div>
+
+      <div className="space-y-2">
         <H2>Notifications</H2>
         <p className="text-muted-foreground">
           The first time you display a case, the app asks permission to send
           notifications. With it, you are told when someone hearts one of your
-          cases. The notification never says who, and never says how many.
+          cases, and when you have a new Regular. A notification never says
+          who, and never says how many.
         </p>
         <p className="text-muted-foreground">
-          To do this, the app saves a CloudKit subscription for your iCloud
+          To do this, the app saves CloudKit subscriptions for your iCloud
           account, and Apple delivers the notifications through the Apple Push
           Notification service. No server operated by the developer is
           involved. You can turn notifications off at any time in your
@@ -280,7 +317,7 @@ export default function DiscCollectionPrivacyPage() {
         </p>
         <p className="text-muted-foreground">
           Disc Collection is not affiliated with or endorsed by any game
-          publisher, film studio or platform maker. PlayStation, Xbox, Wii,
+          publisher, film studio, record label or platform maker. PlayStation, Xbox, Wii,
           GameCube, Blu-ray, DVD and other names are trademarks of their owners,
           used only to identify what a case is.
         </p>
@@ -298,7 +335,7 @@ export default function DiscCollectionPrivacyPage() {
         </p>
         <p className="text-muted-foreground">
           It uses Apple&apos;s first-party services and frameworks, including
-          SwiftData, CloudKit, VisionKit, Vision, Sensitive Content Analysis and
+          SwiftData, CloudKit, VisionKit, Vision, ARKit, Sensitive Content Analysis and
           the Apple Push Notification service.
           These are governed by Apple&apos;s own privacy policies and security
           practices.
@@ -325,12 +362,12 @@ export default function DiscCollectionPrivacyPage() {
           from the Gallery at any time, which deletes its post.
         </p>
         <p className="text-muted-foreground">
-          Settings includes Delete All Data, which deletes your collection and
-          wish list from all your devices, takes down every case you have
-          displayed in the Gallery, deletes the heart and own records you
-          created, deletes your Collector Tag records and frees your tag,
-          removes your notification subscription, and clears your blocked and
-          hidden lists.
+          Your Data, in your profile, includes Delete All Data, which deletes
+          your collection and wish list from all your devices, takes down every
+          case you have displayed in the Gallery, deletes the heart, own and
+          Regular records you created, deletes your Collector Tag records and
+          frees your tag, removes your notification subscriptions, and clears
+          your Regulars, blocked and hidden lists.
         </p>
         <p className="text-muted-foreground">
           Deleting the app removes its data from that device. Data synced

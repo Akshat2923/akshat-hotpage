@@ -19,8 +19,8 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
+// import GitHubIcon from "@mui/icons-material/GitHub";
+// import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import computer from "@/assets/images/comp.png";
 import think from "@/assets/images/think.png";
 import ponder from "@/assets/images/ponder.png";
@@ -35,8 +35,8 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import SchoolIcon from "@mui/icons-material/School";
-import EmailIcon from "@mui/icons-material/Email";
-import DescriptionIcon from "@mui/icons-material/Description";
+// import EmailIcon from "@mui/icons-material/Email";
+// import DescriptionIcon from "@mui/icons-material/Description";
 import ShineBorder from "@/components/magicui/shine-border";
 import { Car } from "lucide-react";
 import { MagicCard } from "@/components/magicui/magic-card";
@@ -393,6 +393,7 @@ export default function Page() {
           </div>
         </div>
       </section>
+      {/* Contact section hidden for privacy (GitHub, LinkedIn, school email, resume with phone number).
       <ShineBorder color={"dark" ? "white" : "black"} borderWidth={1}>
         <hr className="border-muted" />
       </ShineBorder>
@@ -452,6 +453,7 @@ export default function Page() {
           </Badge>
         </div>
       </section>
+      */}
     </section>
   );
 }

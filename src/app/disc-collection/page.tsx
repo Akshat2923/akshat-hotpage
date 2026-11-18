@@ -21,7 +21,7 @@ import { APP_STORE_URL, STACK } from "./_lib/disc-data";
 export const metadata: Metadata = {
   title: "Disc Collection",
   description:
-    "A photo is flat. Your case isn't. Take two photos of a game or movie you own and turn it into a 3D case you can open, with your copy's art on it.",
+    "A photo is flat. Your case isn't. Take two photos of a game, movie or CD you own and turn it into a 3D case you can open, with your copy's art on it.",
 };
 
 function AppStoreBadge() {
@@ -90,8 +90,8 @@ const IN_THE_BOX = [
   ["Widgets", "Your newest covers, open cases or a shelf of spines on your Home Screen, in every size."],
   ["Capture from anywhere", "Control Center, the Lock Screen or the Action button."],
   ["Share any side", "An image of any case, from any side, ready to post."],
-  ["Games and movies", "Each in their own tab, every case numbered as you add it."],
-  ["Fix it later", "Wrong platform, or a photo upside down? Edit it anytime."],
+  ["Games, movies and music", "Each in their own tab, every case numbered as you add it."],
+  ["In your room", "Place a case at life size with augmented reality, or stand your whole shelf there."],
   ["iPhone and iPad", "Your collection and wish list follow you, through your own iCloud."],
 ];
 
@@ -125,7 +125,7 @@ export default function DiscCollectionPage() {
                 <span className="text-[var(--dc-faint)]">Your case isn&apos;t.</span>
               </h1>
               <p className="dc-lede dc-rv mt-7 max-w-md" style={{ "--d": "180ms" } as React.CSSProperties}>
-                Take two photos of a game or movie you own. Get it back as a 3D case you can turn,
+                Take two photos of a game, movie or CD you own. Get it back as a 3D case you can turn,
                 open and take the disc out of. Your edition, your scuffs, your copy.
               </p>
               <div className="dc-rv mt-8 flex flex-wrap items-center gap-5" style={{ "--d": "260ms" } as React.CSSProperties}>
@@ -169,8 +169,9 @@ export default function DiscCollectionPage() {
           <div className={section}>
             <Reveal>
               <Heading number="02" kicker="YOUR COPY" title={<>Pick it up.</>} center>
-                Turn it over, open it, lift the disc out. In the app it&apos;s built from your
-                photos, so the crushed corner and the shop&apos;s price tag come with it. Try it
+                Turn it over, open it, lift the disc out, pinch to zoom in on any detail. In the
+                app it&apos;s built from your photos, so the crushed corner and the shop&apos;s
+                price tag come with it. Try it
                 here with a photo of one of your own covers.
               </Heading>
             </Reveal>
@@ -200,7 +201,7 @@ export default function DiscCollectionPage() {
           <Reveal className={`${section} grid items-center gap-14 md:grid-cols-2 md:gap-16`}>
             <div>
               <Heading number="04" kicker="THE LOG" title="Numbered, like a real catalog.">
-                A score out of 10, hours played, finished or watched, and a review in your own
+                A score out of 10, hours played, finished, watched or listened, and a review in your own
                 words. Every case gets a number as you add it. It&apos;s yours, synced through
                 your own iCloud.
               </Heading>
@@ -217,13 +218,13 @@ export default function DiscCollectionPage() {
             <Reveal>
               <Heading number="05" kicker="THE GALLERY" title="Social, without the scoreboard.">
                 Everyone&apos;s cases, newest first. Every one is a real copy on someone&apos;s
-                shelf.
+                shelf. Become a Regular at the shelves you like, and see just theirs.
               </Heading>
               <p
                 className="dc-rv mt-8 flex flex-wrap gap-x-6 gap-y-1 text-[clamp(22px,3vw,30px)] font-bold tracking-[-0.02em]"
                 style={{ "--d": "240ms" } as React.CSSProperties}
               >
-                <span className="dc-strike">Followers</span>
+                <span className="dc-strike">Follower counts</span>
                 <span className="dc-strike">Like counts</span>
                 <span className="dc-strike">An algorithm</span>
               </p>
@@ -240,8 +241,8 @@ export default function DiscCollectionPage() {
                 </p>
                 <p className="mt-3 text-[16px] leading-relaxed text-[var(--dc-muted)]">
                   Stacks files every case on display as a spine, A to Z. Hold a shelf and slide
-                  along it to pull one out. Search finds every copy of a title, and tapping a
-                  collector shows you their whole shelf.
+                  along it to pull one out. Search finds every copy of a title or a collector by
+                  their tag, and tapping a collector shows you their whole shelf.
                 </p>
               </div>
               <div className="dc-rv" style={{ "--d": "150ms" } as React.CSSProperties}>
@@ -346,7 +347,7 @@ export default function DiscCollectionPage() {
 
             <p className="mt-16 border-t border-[var(--dc-line)] pt-6 text-[11.5px] leading-relaxed text-[var(--dc-faint)]">
               Disc Collection isn&apos;t affiliated with or endorsed by any game publisher, film
-              studio or platform maker. The app ships with no cover art: every case shows photos
+              studio, record label or platform maker. The app ships with no cover art: every case shows photos
               its owner took of their own copy, and the artwork in them belongs to its copyright
               holders. The covers on this page are made up. PlayStation, Xbox, Wii, GameCube,
               Nintendo Switch, Blu-ray, DVD and other names are trademarks of their owners, used
