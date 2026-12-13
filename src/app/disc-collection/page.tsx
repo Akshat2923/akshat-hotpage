@@ -89,7 +89,8 @@ function Heading({
 const IN_THE_BOX = [
   ["Widgets", "Your newest covers, open cases or a shelf of spines on your Home Screen, in every size."],
   ["Capture from anywhere", "Control Center, the Lock Screen or the Action button."],
-  ["Share any side", "An image of any case, from any side, ready to post."],
+  ["Share any side", "An image of any case from any side, or an animation of it, ready to post."],
+  ["What you paid", "Add a price to any case and see your Total Paid. Keep prices private, or show them on your shelf."],
   ["Games, movies and music", "Each in their own tab, every case numbered as you add it."],
   ["In your room", "Place a case at life size with augmented reality, or stand your whole shelf there."],
   ["iPhone and iPad", "Your collection and wish list follow you, through your own iCloud."],
@@ -169,7 +170,7 @@ export default function DiscCollectionPage() {
           <div className={section}>
             <Reveal>
               <Heading number="02" kicker="YOUR COPY" title={<>Pick it up.</>} center>
-                Turn it over, open it, lift the disc out, pinch to zoom in on any detail. In the
+                Turn it over, open it, lift the disc or game card out, pinch to zoom in on any detail. In the
                 app it&apos;s built from your photos, so the crushed corner and the shop&apos;s
                 price tag come with it. Try it
                 here with a photo of one of your own covers.
@@ -186,7 +187,8 @@ export default function DiscCollectionPage() {
           <div className={section}>
             <Reveal>
               <Heading number="03" kicker="THE PLASTIC" title="Every platform ships in its own case.">
-                Its size, its thickness, its plastic, translucent or solid. Even the
+                Its size, its thickness, its plastic, translucent or solid, down to
+                steelbooks in gloss or matte and Nintendo game-card cases. Even the
                 disc&apos;s rainbow changes between DVD and Blu-ray.
               </Heading>
             </Reveal>
@@ -217,8 +219,10 @@ export default function DiscCollectionPage() {
           <div className={section}>
             <Reveal>
               <Heading number="05" kicker="THE GALLERY" title="Social, without the scoreboard.">
-                Everyone&apos;s cases, newest first. Every one is a real copy on someone&apos;s
-                shelf. Become a Regular at the shelves you like, and see just theirs.
+                Everyone&apos;s cases, newest first, each one able to lead with an animation:
+                a twirl, a flip, the case opening, the disc coming out. Every one is a real
+                copy on someone&apos;s shelf. Give the ones you love a flame, and become a
+                Regular at the shelves you like to see just theirs.
               </Heading>
               <p
                 className="dc-rv mt-8 flex flex-wrap gap-x-6 gap-y-1 text-[clamp(22px,3vw,30px)] font-bold tracking-[-0.02em]"
@@ -350,7 +354,7 @@ export default function DiscCollectionPage() {
               studio, record label or platform maker. The app ships with no cover art: every case shows photos
               its owner took of their own copy, and the artwork in them belongs to its copyright
               holders. The covers on this page are made up. PlayStation, Xbox, Wii, GameCube,
-              Nintendo Switch, Blu-ray, DVD and other names are trademarks of their owners, used
+              Nintendo Switch, Nintendo DS, Nintendo 3DS, Blu-ray, DVD and other names are trademarks of their owners, used
               only to identify what a case is.
             </p>
           </div>

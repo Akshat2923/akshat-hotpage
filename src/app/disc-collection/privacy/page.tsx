@@ -21,7 +21,7 @@ export default function DiscCollectionPrivacyPage() {
       <div className="space-y-1">
         <H1>Privacy Policy</H1>
         <p className="text-sm text-muted-foreground">
-          Disc Collection — Last updated: November 16, 2026
+          Disc Collection — Last updated: December 11, 2026
         </p>
       </div>
 
@@ -33,9 +33,10 @@ export default function DiscCollectionPrivacyPage() {
         stored on your device and in your own iCloud account. There are no
         accounts, ads, analytics or third-party SDKs. The only thing anyone else
         can see is a case you choose to put on display, with your score and
-        review unless you turn that off, shown under a collector number, or a
-        Collector Tag if you choose one. When you heart a case, or
-        mark one as yours, other people using the app can see that you want or
+        review unless you turn that off, and what you paid for it unless you
+        turn prices off, shown under a collector number, or a
+        Collector Tag if you choose one. When you heart a case, give it a
+        flame, or mark one as yours, other people using the app can see that you want or
         own it, under that same number or tag, never your real name. The same
         goes for becoming a Regular at someone&apos;s shelf: they can see that
         you did.
@@ -53,14 +54,16 @@ export default function DiscCollectionPrivacyPage() {
         <H2>What Data Disc Collection Uses</H2>
         <p className="text-muted-foreground">
           Disc Collection uses what you create in the app: photos of your cases,
-          titles, platforms and formats, release years, scores out of 10, hours
+          titles, platforms and formats, release years, what you paid for a case
+          and in which currency, scores out of 10, hours
           played, runtimes, directors, artists, whether you finished, watched
           or listened to something, written reviews and whether a displayed review contains
           spoilers, your wish list (the title and platform or format of cases
           you heart in the Gallery, and whether you have checked them off), the
           cases you mark as owned in the Gallery while they wait to be
-          captured, the collectors whose shelves you&apos;re a Regular at, and
-          app settings such as sort order.
+          captured, the cases you&apos;ve given a flame, the collectors whose
+          shelves you&apos;re a Regular at, and app settings such as sort order
+          and whether your prices are displayed.
         </p>
         <p className="text-muted-foreground">
           This information is stored on your device using Apple&apos;s SwiftData
@@ -118,8 +121,8 @@ export default function DiscCollectionPrivacyPage() {
           to you, and the developer has no access to it.
         </p>
         <p className="text-muted-foreground">
-          The collectors you block, the Gallery posts you report and the
-          shelves you&apos;re a Regular at are kept in
+          The collectors you block, the Gallery posts you report, the
+          shelves you&apos;re a Regular at and your Display Prices setting are kept in
           iCloud&apos;s key-value storage, so they apply on all your devices.
           These are also private to your iCloud account.
         </p>
@@ -139,6 +142,21 @@ export default function DiscCollectionPrivacyPage() {
           platform or format, release year, hours played or runtime, director
           or artist, whether it is finished, watched or listened to, and its
           number in your collection.
+        </p>
+        <p className="text-muted-foreground">
+          If you choose an animation for a case, such as a twirl or the case
+          opening, a short silent video of the 3D case is made on your device
+          and published with it, along with a still picture from its first
+          frame. It shows nothing beyond the case&apos;s own photos.
+        </p>
+        <p className="text-muted-foreground">
+          If you have added what you paid for a case, that price and its
+          currency are published with the case while Display Prices is on in
+          your profile, and others see them in its info and added up as Total
+          Paid on your shelf. Display Prices is on by default. Changing a
+          displayed case&apos;s price updates its post. Turning Display Prices
+          off removes the price from every case you have displayed, and no
+          price is published while it&apos;s off.
         </p>
         <p className="text-muted-foreground">
           Your review, meaning your score and anything you have written, is
@@ -226,18 +244,20 @@ export default function DiscCollectionPrivacyPage() {
       </div>
 
       <div className="space-y-2">
-        <H2>Hearts, Owning &amp; Your Wish List</H2>
+        <H2>Hearts, Flames, Owning &amp; Your Wish List</H2>
         <p className="text-muted-foreground">
           When you heart a case in the Gallery, its title and platform or format
           are added to your wish list. When you mark a case as one you own, or
           check it off your wish list, it waits in your collection to be
-          captured. Both are private to your iCloud account.
+          captured. When you give a case a flame, its title and platform or
+          format are kept in your Reactions, in your profile. All of these are
+          private to your iCloud account.
         </p>
         <p className="text-muted-foreground">
           If you are signed in to iCloud, the app also stores a small record in
-          CloudKit&apos;s public database for each case you heart or mark as
-          owned. A heart lets the person who displayed the case be told someone
-          wants it. Each record contains a reference to the post, the opaque
+          CloudKit&apos;s public database for each case you heart, give a flame
+          or mark as owned. A heart or a flame lets the person who displayed
+          the case be told about it. Each record contains a reference to the post, the opaque
           identifier of the account that posted it when known, whether it is
           still on, and, like every CloudKit record, the opaque identifier of
           your iCloud account. It contains no name, email address or other
@@ -245,13 +265,14 @@ export default function DiscCollectionPrivacyPage() {
         </p>
         <p className="text-muted-foreground">
           These records are public. Anyone using the app can see, in a
-          case&apos;s reactions, which collectors want or own it, shown the
+          case&apos;s reactions, which collectors want it, own it or gave it a
+          flame, shown the
           same way as their posts: their Collector Tag, such as
           &ldquo;#retro_rhea&rdquo;, or otherwise their collector number, such
           as &ldquo;Collector #4821&rdquo;. The app never shows a real name, and
-          never shows how many people want or own a case. Each person appears once per case: marking
-          a case as owned turns your heart for it off. Taking a heart or an own
-          back turns its record off.
+          never shows how many people want or own a case or gave it a flame.
+          Marking a case as owned turns your heart for it off. Taking a heart,
+          a flame or an own back turns its record off.
         </p>
       </div>
 
@@ -284,7 +305,7 @@ export default function DiscCollectionPrivacyPage() {
         <p className="text-muted-foreground">
           The first time you display a case, the app asks permission to send
           notifications. With it, you are told when someone hearts one of your
-          cases, and when you have a new Regular. A notification never says
+          cases or gives it a flame, and when you have a new Regular. A notification never says
           who, and never says how many.
         </p>
         <p className="text-muted-foreground">
@@ -293,6 +314,15 @@ export default function DiscCollectionPrivacyPage() {
           Notification service. No server operated by the developer is
           involved. You can turn notifications off at any time in your
           device&apos;s Settings.
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <H2>Sharing</H2>
+        <p className="text-muted-foreground">
+          Share cards and animations are made on your device and handed to the
+          system share sheet. They go only where you choose to send them, and
+          nothing passes through the developer.
         </p>
       </div>
 
@@ -318,7 +348,7 @@ export default function DiscCollectionPrivacyPage() {
         <p className="text-muted-foreground">
           Disc Collection is not affiliated with or endorsed by any game
           publisher, film studio, record label or platform maker. PlayStation, Xbox, Wii,
-          GameCube, Blu-ray, DVD and other names are trademarks of their owners,
+          GameCube, Nintendo Switch, Nintendo DS, Nintendo 3DS, Blu-ray, DVD and other names are trademarks of their owners,
           used only to identify what a case is.
         </p>
         <p className="text-muted-foreground">
@@ -335,7 +365,7 @@ export default function DiscCollectionPrivacyPage() {
         </p>
         <p className="text-muted-foreground">
           It uses Apple&apos;s first-party services and frameworks, including
-          SwiftData, CloudKit, VisionKit, Vision, ARKit, Sensitive Content Analysis and
+          SwiftData, CloudKit, VisionKit, Vision, ARKit, AVFoundation, Sensitive Content Analysis and
           the Apple Push Notification service.
           These are governed by Apple&apos;s own privacy policies and security
           practices.
@@ -364,8 +394,8 @@ export default function DiscCollectionPrivacyPage() {
         <p className="text-muted-foreground">
           Your Data, in your profile, includes Delete All Data, which deletes
           your collection and wish list from all your devices, takes down every
-          case you have displayed in the Gallery, deletes the heart, own and
-          Regular records you created, deletes your Collector Tag records and
+          case you have displayed in the Gallery, deletes the heart, flame, own
+          and Regular records you created, deletes your Collector Tag records and
           frees your tag, removes your notification subscriptions, and clears
           your Regulars, blocked and hidden lists.
         </p>
