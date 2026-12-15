@@ -5,28 +5,27 @@ import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailIcon from "@mui/icons-material/Email";
 import { CopyEmail } from "@/components/CopyEmail";
-import icon from "@/assets/Disc-Collection/Disc Collection-iOS-Default-128@2x.png";
+import icon from "@/assets/Disc-Collection/Disc Collection-iOS-ClearLight-128@3x.png";
+import captureOutside from "@/assets/Disc-Collection/capture-outside.jpg";
+import captureInside from "@/assets/Disc-Collection/capture-inside.jpg";
+import discOut from "@/assets/Disc-Collection/disc-out.jpg";
+import themeMusic from "@/assets/Disc-Collection/theme-music.jpg";
+import gallery from "@/assets/Disc-Collection/gallery.jpg";
+import shelf from "@/assets/Disc-Collection/shelf.jpg";
 
 import { DiscPalette } from "./_components/DiscPalette";
-import { Case3D } from "./_components/Case3D";
-import { CaseDemo } from "./_components/CaseDemo";
-import { PlasticShelf } from "./_components/PlasticShelf";
-import { GalleryDemo } from "./_components/GalleryDemo";
-import { CaptureDemo, LogCard, StacksStrip } from "./_components/Sections";
+import { HeroCase } from "./_components/HeroCase";
+import { Chevron } from "./_components/Chevron";
 import { Reveal } from "./_components/Reveal";
-import { SoundToggle } from "./_components/SoundToggle";
-import { RETAIL, WELCOME } from "./_components/art";
-import { APP_STORE_URL, STACK } from "./_lib/disc-data";
+import { APP_STORE_URL, VERSION, WHATS_NEW } from "./_lib/disc-data";
 
 export const metadata: Metadata = {
   title: "Disc Collection",
   description:
-    "A photo is flat. Your case isn't. Take two photos of a game, movie or CD you own and turn it into a 3D case you can open, with your copy's art on it.",
+    "A photo is flat. Your case isn't. Take two photos of a game, movie or CD you own and get it back as a 3D case you can open, with the disc and the booklet inside.",
 };
 
-function AppStoreBadge() {
-  const badge = (color: "black" | "white") =>
-    `https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/${color}/en-us?releaseDate=1774396800`;
+function AppStoreBadge({ on = "dark" }: { on?: "dark" | "light" }) {
   return (
     <a
       href={APP_STORE_URL}
@@ -36,65 +35,29 @@ function AppStoreBadge() {
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={badge("black")}
+        src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1774396800"
         alt="Download Disc Collection on the App Store"
         width={180}
         height={60}
-        className="h-[54px] w-auto object-contain dark:hidden"
-      />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={badge("white")}
-        alt=""
-        aria-hidden="true"
-        width={180}
-        height={60}
-        className="hidden h-[54px] w-auto object-contain dark:block"
+        className={`h-[52px] w-auto object-contain ${on === "dark" ? "rounded-[10px] shadow-[0_0_0_1px_rgba(255,255,255,.28)]" : ""}`}
       />
     </a>
   );
 }
 
-/** A chapter's heading: a catalog number, a title, and a line under it. */
-function Heading({
-  number,
-  kicker,
-  title,
-  children,
-  center = false,
-}: {
-  number: string;
-  kicker: string;
-  title: React.ReactNode;
-  children?: React.ReactNode;
-  center?: boolean;
-}) {
+const rv = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+
+/** Everything after What's New is this: one line, one sentence, one picture from the app. */
+function Heading({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="dc-eyebrow dc-rv">
-        {number} · {kicker}
+    <div className="mx-auto max-w-xl text-center">
+      <h2 className="dc-h2 dc-rv">{title}</h2>
+      <p className="dc-lede dc-rv mt-4" style={rv(100)}>
+        {children}
       </p>
-      <h2 className="dc-h2 dc-rv mt-4" style={{ "--d": "80ms" } as React.CSSProperties}>
-        {title}
-      </h2>
-      {children && (
-        <p className="dc-lede dc-rv mt-5" style={{ "--d": "160ms" } as React.CSSProperties}>
-          {children}
-        </p>
-      )}
     </div>
   );
 }
-
-const IN_THE_BOX = [
-  ["Widgets", "Your newest covers, open cases or a shelf of spines on your Home Screen, in every size."],
-  ["Capture from anywhere", "Control Center, the Lock Screen or the Action button."],
-  ["Share any side", "An image of any case from any side, or an animation of it, ready to post."],
-  ["What you paid", "Add a price to any case and see your Total Paid. Keep prices private, or show them on your shelf."],
-  ["Games, movies and music", "Each in their own tab, every case numbered as you add it."],
-  ["In your room", "Place a case at life size with augmented reality, or stand your whole shelf there."],
-  ["iPhone and iPad", "Your collection and wish list follow you, through your own iCloud."],
-];
 
 const LINKS = [
   { label: "GitHub", href: "https://github.com/Akshat2923", Icon: GitHubIcon },
@@ -102,260 +65,208 @@ const LINKS = [
 ];
 
 const section = "relative mx-auto max-w-6xl px-5 sm:px-8";
+const band = "border-t border-[var(--dc-line)]";
 
 export default function DiscCollectionPage() {
   return (
     <>
       <DiscPalette />
       <div
+        id="top"
         className="dc-page relative z-10 -mb-10 -mt-10 overflow-x-clip bg-[var(--dc-bg)]"
         style={{ marginLeft: "calc(50% - 50vw)", marginRight: "calc(50% - 50vw)" }}
       >
-        {/* ── Hero ─────────────────────────────────────────────────────────── */}
+        {/* ── Hero: the tutorial case, on the studio's black ───────────────────── */}
         <section className="relative overflow-hidden">
           <div className="dc-softbox" />
-          <Reveal className={`${section} grid items-center gap-2 pb-16 pt-12 md:grid-cols-[1.1fr_1fr] md:gap-8 md:pb-24 md:pt-20`}>
+          <Reveal now className={`${section} grid items-center gap-4 pb-16 pt-12 md:grid-cols-[1.05fr_1fr] md:gap-8 md:pb-24 md:pt-20`}>
             <div>
-              <p className="dc-rv flex items-center gap-3 text-[13px] font-medium text-[var(--dc-muted)]">
-                <Image src={icon} alt="" width={32} height={32} className="h-8 w-8 rounded-[8px] shadow-sm" priority />
-                Disc Collection · for iPhone and iPad
-              </p>
-              <h1 className="dc-h1 dc-rv mt-7" style={{ "--d": "80ms" } as React.CSSProperties}>
+              <div className="dc-rv flex flex-wrap items-center gap-3 text-[13px] font-semibold">
+                <Image src={icon} alt="" width={36} height={36} className="h-9 w-9" priority />
+                Disc Collection
+                <a href="#whats-new" className="dc-link rounded-full px-2.5 py-1 text-[11.5px] shadow-[inset_0_0_0_1.5px_var(--dc-accent)]">
+                  <span className="dc-accent">{VERSION}</span>&nbsp;·&nbsp;Theme Music
+                  <Chevron />
+                </a>
+              </div>
+              <h1 className="dc-h1 dc-rv mt-8" style={rv(80)}>
                 A photo is flat.
                 <br />
-                <span className="text-[var(--dc-faint)]">Your case isn&apos;t.</span>
+                Your case <span className="dc-mark">isn&apos;t.</span>
               </h1>
-              <p className="dc-lede dc-rv mt-7 max-w-md" style={{ "--d": "180ms" } as React.CSSProperties}>
-                Take two photos of a game, movie or CD you own. Get it back as a 3D case you can turn,
-                open and take the disc out of. Your edition, your scuffs, your copy.
+              <p className="dc-lede dc-rv mt-7 max-w-[30rem]" style={rv(180)}>
+                Made for physical media lovers. Take two photos of a game, movie or CD you own, and get
+                it back as a 3D case you can turn, open, and take the disc and the booklet out of. Your
+                edition, your scuffs, your copy.
               </p>
-              <div className="dc-rv mt-8 flex flex-wrap items-center gap-5" style={{ "--d": "260ms" } as React.CSSProperties}>
+              <div className="dc-rv mt-9 flex flex-wrap items-center gap-5" style={rv(260)}>
                 <AppStoreBadge />
-                <p className="dc-mono text-[10.5px] leading-relaxed tracking-[0.16em] text-[var(--dc-faint)]">
-                  NO ACCOUNTS · NO ADS
+                <p className="dc-caps leading-relaxed">
+                  iPhone · iPad
                   <br />
-                  NO TRACKING
+                  No ads · No tracking
                 </p>
               </div>
             </div>
 
-            <div className="dc-rv relative mx-auto w-full max-w-[520px]" style={{ "--d": "120ms" } as React.CSSProperties}>
-              <Case3D plastic={{ color: "#0b0b0b" }} art={WELCOME} sway aspect="1 / 1" />
-              <div className="-mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-                <p className="dc-mono text-[10.5px] tracking-[0.2em] text-[var(--dc-faint)]">DRAG TO TURN · TAP TO OPEN</p>
-                <SoundToggle />
-              </div>
+            <div className="dc-rv relative mx-auto w-full max-w-[540px]" style={rv(120)}>
+              <HeroCase />
             </div>
           </Reveal>
         </section>
 
-        {/* ── Capture ──────────────────────────────────────────────────────── */}
-        <section className="border-t border-[var(--dc-line)] bg-[var(--dc-band)] py-24 sm:py-32">
-          <div className={section}>
-            <Reveal>
-              <Heading number="01" kicker="CAPTURE" title="Two photos. That's it.">
-                No barcode lookup, no stock art from a catalog. You photograph the case on your
-                shelf, and the app reads it.
-              </Heading>
-            </Reveal>
-            <div className="mt-14 sm:mt-20">
-              <CaptureDemo />
-            </div>
-          </div>
-        </section>
-
-        {/* ── Your copy, in 3D ─────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden py-24 sm:py-32">
-          <div className="dc-softbox" style={{ backgroundPosition: "center" }} />
-          <div className={section}>
-            <Reveal>
-              <Heading number="02" kicker="YOUR COPY" title={<>Pick it up.</>} center>
-                Turn it over, open it, lift the disc or game card out, pinch to zoom in on any detail. In the
-                app it&apos;s built from your photos, so the crushed corner and the shop&apos;s
-                price tag come with it. Try it
-                here with a photo of one of your own covers.
-              </Heading>
-            </Reveal>
-            <div className="mt-6 sm:mt-10">
-              <CaseDemo />
-            </div>
-          </div>
-        </section>
-
-        {/* ── Plastics ─────────────────────────────────────────────────────── */}
-        <section className="border-t border-[var(--dc-line)] bg-[var(--dc-band)] py-24 sm:py-32">
-          <div className={section}>
-            <Reveal>
-              <Heading number="03" kicker="THE PLASTIC" title="Every platform ships in its own case.">
-                Its size, its thickness, its plastic, translucent or solid, down to
-                steelbooks in gloss or matte and Nintendo game-card cases. Even the
-                disc&apos;s rainbow changes between DVD and Blu-ray.
-              </Heading>
-            </Reveal>
-            <div className="mt-12 sm:mt-16">
-              <PlasticShelf />
-            </div>
-          </div>
-        </section>
-
-        {/* ── The log ──────────────────────────────────────────────────────── */}
-        <section className="py-24 sm:py-32">
-          <Reveal className={`${section} grid items-center gap-14 md:grid-cols-2 md:gap-16`}>
+        {/* ── What's new in 1.4: the slip that falls out of a new case ─────────── */}
+        <section id="whats-new" className={`${band} scroll-mt-20 bg-[var(--dc-band)] py-24 sm:py-28`}>
+          <Reveal className={`${section} grid items-center gap-14 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] md:gap-16`}>
             <div>
-              <Heading number="04" kicker="THE LOG" title="Numbered, like a real catalog.">
-                A score out of 10, hours played, finished, watched or listened, and a review in your own
-                words. Every case gets a number as you add it. It&apos;s yours, synced through
-                your own iCloud.
-              </Heading>
+              <p className="dc-rv dc-caps">
+                <span className="dc-accent">New</span> in version {VERSION}
+              </p>
+              <h2 className="dc-h2 dc-rv mt-5" style={rv(80)}>
+                The paper inside the case.
+              </h2>
+              <p className="dc-lede dc-rv mt-5" style={rv(160)}>
+                {VERSION} brings theme music to your cases, from Apple Music. And it&apos;s about the
+                booklet: capture it, take it out, open it, and show it off in the Gallery. Plus a disc
+                that comes to you, a tutorial case with a real manual, and one Shelf widget in place of
+                three.
+              </p>
             </div>
-            <div className="dc-rv" style={{ "--d": "200ms" } as React.CSSProperties}>
-              <LogCard />
+
+            <div className="dc-rv" style={rv(200)}>
+              <div className="dc-insert mx-auto max-w-[480px]">
+                <div className="flex items-baseline justify-between text-[10px] font-medium tracking-[0.3em] opacity-50">
+                  <span>DISC COLLECTION</span>
+                  <span>VERSION {VERSION}</span>
+                </div>
+                <p className="mt-5 text-[30px] font-bold leading-none tracking-[-0.03em]">What&apos;s New</p>
+                <ul className="mt-6 space-y-3.5">
+                  {WHATS_NEW.map(({ title, body, href }) => (
+                    <li key={title} className="flex gap-3 text-[13px] leading-snug">
+                      <span className="dc-square mt-[5px]" />
+                      <p>
+                        {href ? (
+                          <a href={href} className="font-bold">
+                            {title}
+                          </a>
+                        ) : (
+                          <span className="font-bold">{title}</span>
+                        )}
+                        <span className="opacity-60"> {body}</span>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-7 border-t border-black/10 pt-4 text-[11.5px] opacity-50">
+                  Thanks for collecting! Got a feature request? Write in, below.
+                </p>
+              </div>
             </div>
           </Reveal>
         </section>
 
-        {/* ── The Gallery ──────────────────────────────────────────────────── */}
-        <section className="border-t border-[var(--dc-line)] bg-[var(--dc-band)] py-24 sm:py-32">
-          <div className={section}>
-            <Reveal>
-              <Heading number="05" kicker="THE GALLERY" title="Social, without the scoreboard.">
-                Everyone&apos;s cases, newest first, each one able to lead with an animation:
-                a twirl, a flip, the case opening, the disc coming out. Every one is a real
-                copy on someone&apos;s shelf. Give the ones you love a flame, and become a
-                Regular at the shelves you like to see just theirs.
-              </Heading>
-              <p
-                className="dc-rv mt-8 flex flex-wrap gap-x-6 gap-y-1 text-[clamp(22px,3vw,30px)] font-bold tracking-[-0.02em]"
-                style={{ "--d": "240ms" } as React.CSSProperties}
-              >
-                <span className="dc-strike">Follower counts</span>
-                <span className="dc-strike">Like counts</span>
-                <span className="dc-strike">An algorithm</span>
-              </p>
-            </Reveal>
-
-            <div className="mt-14 sm:mt-20">
-              <GalleryDemo />
+        {/* ── Two photos ──────────────────────────────────────────────────────── */}
+        <section id="capture" className="scroll-mt-20 py-28 sm:py-40">
+          <Reveal className={section}>
+            <Heading title="Two photos. That&apos;s it.">
+              The outside, then the inside. Got a booklet? Add that too.
+            </Heading>
+            <div className="dc-rv mx-auto mt-14 grid max-w-5xl gap-3 sm:grid-cols-2 sm:gap-4" style={rv(200)}>
+              <Image src={captureOutside} alt="A PS5 case lying open face down on carpet, its corners found by the scanner" className="w-full rounded-2xl" sizes="(min-width: 640px) 512px, 100vw" />
+              <Image src={captureInside} alt="The same case from the inside, with its insert and disc" className="w-full rounded-2xl" sizes="(min-width: 640px) 512px, 100vw" />
             </div>
-
-            <Reveal className="mt-20 grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:gap-14">
-              <div className="dc-rv">
-                <p className="text-[clamp(24px,3vw,32px)] font-bold leading-tight tracking-[-0.02em]">
-                  Browse it like a record store.
-                </p>
-                <p className="mt-3 text-[16px] leading-relaxed text-[var(--dc-muted)]">
-                  Stacks files every case on display as a spine, A to Z. Hold a shelf and slide
-                  along it to pull one out. Search finds every copy of a title or a collector by
-                  their tag, and tapping a collector shows you their whole shelf.
-                </p>
-              </div>
-              <div className="dc-rv" style={{ "--d": "150ms" } as React.CSSProperties}>
-                <StacksStrip />
-              </div>
-            </Reveal>
-          </div>
+          </Reveal>
         </section>
 
-        {/* ── Private ──────────────────────────────────────────────────────── */}
-        <section className="py-24 sm:py-32">
+        {/* ── Open it ─────────────────────────────────────────────────────────── */}
+        <section id="pick-it-up" className="scroll-mt-28 pt-6 sm:scroll-mt-20">
+          <Reveal>
+            <div className={section}>
+              <Heading title="Open it. Take the disc out.">
+                It&apos;s your copy, in 3D. Turn it over, flip the disc, read the booklet.
+              </Heading>
+            </div>
+            <div className="dc-rv dc-bleed mt-6" style={rv(200)}>
+              <Image src={discOut} alt="An open 4K case in the app, its disc lifted out toward you" className="w-full" sizes="(min-width: 1500px) 1500px, 100vw" />
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ── Theme music ─────────────────────────────────────────────────────── */}
+        <section id="theme-music" className="scroll-mt-20 py-28 sm:py-40">
+          <Reveal className={`${section} grid items-center gap-12 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] md:gap-16`}>
+            <div>
+              <h2 className="dc-h2 dc-rv">Every case has a theme song.</h2>
+              <p className="dc-lede dc-rv mt-4" style={rv(100)}>
+                Matched from Apple Music, or pick your own. No subscription needed for previews.
+              </p>
+            </div>
+            <Image src={themeMusic} alt="The theme player over a Minecraft case" className="dc-rv w-full rounded-3xl" style={rv(200)} sizes="(min-width: 768px) 600px, 100vw" />
+          </Reveal>
+        </section>
+
+        {/* ── The Gallery ─────────────────────────────────────────────────────── */}
+        <section id="gallery" className="scroll-mt-20 py-28 sm:py-40">
           <Reveal className={section}>
-            <p className="dc-eyebrow dc-rv">06 · PRIVATE BY DEFAULT</p>
-            <p className="dc-rv mt-5 text-[clamp(44px,9vw,112px)] font-extrabold leading-[0.92] tracking-[-0.05em]" style={{ "--d": "80ms" } as React.CSSProperties}>
+            <Heading title="See what other collectors own.">
+              No follower counts. No algorithm. Just shelves.
+            </Heading>
+            <Image src={gallery} alt="A case on display in the Gallery, with the collectors who want it or own it" className="dc-rv mx-auto mt-12 w-full max-w-[min(56rem,92vh)]" style={rv(200)} sizes="(min-width: 960px) 896px, 100vw" />
+          </Reveal>
+        </section>
+
+        {/* ── The shelf ───────────────────────────────────────────────────────── */}
+        <section className="pt-28 sm:pt-40">
+          <Reveal className={section}>
+            <Heading title="Every case in its own plastic.">
+              Games, movies and music, from PS1 jewel cases to steelbooks.
+            </Heading>
+            <Image src={shelf} alt="A collection in the app, as a row of spines" className="dc-rv mx-auto mt-14 block w-full max-w-3xl" style={rv(200)} sizes="(min-width: 800px) 768px, 100vw" />
+          </Reveal>
+        </section>
+
+        {/* ── Get it: the shelf stands on the App Store screenshots' yellow ───── */}
+        <section className="dc-yellow py-24 sm:py-32">
+          <Reveal className={`${section} text-center`}>
+            <h2 className="dc-h1 dc-rv">
               No accounts.
               <br />
               No ads.
               <br />
-              <span className="text-[var(--dc-faint)]">No tracking.</span>
-            </p>
-            <div className="dc-rv mt-10 grid max-w-4xl gap-6 text-[15px] leading-relaxed text-[var(--dc-muted)] sm:grid-cols-3" style={{ "--d": "180ms" } as React.CSSProperties}>
-              <p>Your collection and wish list sync through your own iCloud. There&apos;s no server of mine in the middle.</p>
-              <p>Titles are read off your photos on your device, by Apple&apos;s on-device model.</p>
-              <p>In the Gallery you&apos;re a collector number, or a Collector Tag if you choose one. Never your name.</p>
+              No tracking.
+            </h2>
+            <div className="dc-rv mt-10" style={rv(120)}>
+              <AppStoreBadge on="light" />
             </div>
           </Reveal>
         </section>
 
-        {/* ── In the box ───────────────────────────────────────────────────── */}
-        <section className="border-t border-[var(--dc-line)] bg-[var(--dc-band)] py-24 sm:py-28">
-          <Reveal className={section}>
-            <p className="dc-eyebrow dc-rv">07 · ALSO IN THE BOX</p>
-            <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {IN_THE_BOX.map(([title, body], i) => (
-                <li key={title} className="dc-rv flex gap-3" style={{ "--d": `${i * 60}ms` } as React.CSSProperties}>
-                  <span className="mt-[7px] h-2.5 w-2.5 shrink-0 bg-[var(--dc-text)]" />
-                  <div>
-                    <p className="text-[17px] font-semibold tracking-[-0.01em]">{title}</p>
-                    <p className="mt-1 text-[15px] leading-relaxed text-[var(--dc-muted)]">{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </section>
-
-        {/* ── Get it ───────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden py-20 sm:py-28">
-          <div className="dc-softbox" />
-          <Reveal className={`${section} grid items-center gap-6 md:grid-cols-2 md:gap-10`}>
-            <div className="dc-rv mx-auto w-full max-w-[440px] md:order-2">
-              <Case3D plastic={{ color: "#0b0b0b" }} art={RETAIL} pose="back" sway aspect="1 / 1" />
-            </div>
-            <div className="dc-rv" style={{ "--d": "100ms" } as React.CSSProperties}>
-              <p className="dc-h2">Put your shelf on display.</p>
-              <p className="dc-lede mt-5 max-w-md">
-                Disc Collection is on the App Store for iPhone and iPad. It&apos;s a hobby project,
-                built by one person who owns too many discs.
-              </p>
-              <div className="mt-8">
-                <AppStoreBadge />
-              </div>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* ── Credits and footer ───────────────────────────────────────────── */}
-        <footer className="border-t border-[var(--dc-line)] bg-[var(--dc-band)]">
-          <div className={`${section} py-16 sm:py-20`}>
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-              <div>
-                <p className="dc-eyebrow">CREDITS</p>
-                <p className="mt-4 text-[22px] font-bold leading-tight tracking-[-0.02em]">
-                  Apple frameworks, end to end.
-                </p>
-                <p className="mt-2 text-[15px] leading-relaxed text-[var(--dc-muted)]">
-                  No third-party code. Designed and built by Akshat Saladi. Feedback welcome, good
-                  or bad.
-                </p>
-                <div className="mt-7 flex flex-wrap gap-2">
-                  {LINKS.map(({ label, href, Icon }) => (
-                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="dc-pill">
-                      {label}
-                      <Icon className="h-4 w-4" />
-                    </a>
-                  ))}
-                  <CopyEmail className="dc-pill" icon={<EmailIcon className="h-4 w-4" />} />
-                  <Link href="/disc-collection/privacy" className="dc-pill">
-                    Privacy Policy
-                  </Link>
-                </div>
-              </div>
-              <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                {STACK.map(([name, purpose]) => (
-                  <div key={name}>
-                    <dt className="dc-mono text-[11px] font-bold tracking-[0.12em]">{name.toUpperCase()}</dt>
-                    <dd className="mt-1 text-[13.5px] leading-snug text-[var(--dc-muted)]">{purpose}</dd>
-                  </div>
+        {/* ── Footer ──────────────────────────────────────────────────────────── */}
+        <footer>
+          <div className={`${section} py-14`}>
+            <div className="flex flex-wrap items-center justify-between gap-6">
+              <p className="dc-small">Designed and built by Akshat Saladi.</p>
+              <div className="flex flex-wrap gap-2">
+                {LINKS.map(({ label, href, Icon }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="dc-pill">
+                    {label}
+                    <Icon className="h-4 w-4" />
+                  </a>
                 ))}
-              </dl>
+                <CopyEmail className="dc-pill" icon={<EmailIcon className="h-4 w-4" />} />
+                <Link href="/disc-collection/privacy" className="dc-pill">
+                  Privacy Policy
+                </Link>
+              </div>
             </div>
-
-            <p className="mt-16 border-t border-[var(--dc-line)] pt-6 text-[11.5px] leading-relaxed text-[var(--dc-faint)]">
-              Disc Collection isn&apos;t affiliated with or endorsed by any game publisher, film
-              studio, record label or platform maker. The app ships with no cover art: every case shows photos
-              its owner took of their own copy, and the artwork in them belongs to its copyright
-              holders. The covers on this page are made up. PlayStation, Xbox, Wii, GameCube,
-              Nintendo Switch, Nintendo DS, Nintendo 3DS, Blu-ray, DVD and other names are trademarks of their owners, used
-              only to identify what a case is.
+            <p className="mt-10 border-t border-[var(--dc-line)] pt-6 text-[11px] leading-relaxed text-[var(--dc-faint)]">
+              Disc Collection isn&apos;t affiliated with or endorsed by any game publisher, film studio,
+              record label or platform maker. Every case shows photos its owner took of their own copy,
+              and the artwork in them belongs to its copyright holders. Themes and their artwork come
+              from Apple Music. PlayStation, Xbox, Wii, GameCube, Nintendo Switch, Nintendo
+              DS, Nintendo 3DS, Blu-ray, DVD and other names are trademarks of their owners, used only to
+              identify what a case is. Apple Music is a trademark of Apple Inc., registered in the U.S.
+              and other countries.
             </p>
           </div>
         </footer>

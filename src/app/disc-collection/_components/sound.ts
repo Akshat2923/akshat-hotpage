@@ -3,16 +3,22 @@
 //
 //  sound.ts
 //  The app's own recorded sounds (`Sounds/*.caf`, converted to AAC): the case opening
-//  and closing, the disc coming out of the hub and going back. Played through Web
+//  and closing, the disc coming out of the hub and going back, the booklet
+//  sliding out of its clips and opening. Played through Web
 //  Audio, so they land on the tap rather than a beat after it, as `<audio>` does on
 //  iPhone. Nothing loads or plays until someone touches a case.
 //
 
 import { useSyncExternalStore } from "react";
 
-export type SoundName = "case-open" | "case-close" | "disc-out" | "disc-in";
+export type SoundName =
+  | "case-open" | "case-close" | "disc-out" | "disc-in"
+  | "booklet-out" | "booklet-in" | "booklet-open" | "booklet-close";
 
-const NAMES: SoundName[] = ["case-open", "case-close", "disc-out", "disc-in"];
+const NAMES: SoundName[] = [
+  "case-open", "case-close", "disc-out", "disc-in",
+  "booklet-out", "booklet-in", "booklet-open", "booklet-close",
+];
 const KEY = "dc-sound";
 
 let ctx: AudioContext | null = null;

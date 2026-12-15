@@ -13,13 +13,16 @@ export function Reveal({
   children,
   className = "",
   margin = "0px 0px -12% 0px",
+  now = false,
 }: {
   children: React.ReactNode;
   className?: string;
   margin?: string;
+  /** There from the first paint, before any script: the top of the page. */
+  now?: boolean;
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
-  const [shown, setShown] = React.useState(false);
+  const [shown, setShown] = React.useState(now);
 
   React.useEffect(() => {
     const el = ref.current;

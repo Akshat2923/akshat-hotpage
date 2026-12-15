@@ -15,7 +15,7 @@ import impact from "@/assets/images/impact.webp";
 import aep from "@/assets/images/AEP logo.svg.png";
 import fog from "@/assets/images/FogIcon-watchOS-Default-129x129@2x.png";
 import zoomie from "@/assets/images/ZoomieSpike-watchOS-Default-129@2x.png";
-import discCollection from "@/assets/Disc-Collection/Disc Collection-iOS-Default-128@2x.png";
+import discCollection from "@/assets/Disc-Collection/Disc Collection-iOS-ClearLight-128@3x.png";
 import {
   Card,
   CardContent,

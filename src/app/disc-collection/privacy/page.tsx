@@ -21,7 +21,7 @@ export default function DiscCollectionPrivacyPage() {
       <div className="space-y-1">
         <H1>Privacy Policy</H1>
         <p className="text-sm text-muted-foreground">
-          Disc Collection — Last updated: December 11, 2026
+          Disc Collection — Last updated: December 14, 2026
         </p>
       </div>
 
@@ -113,6 +113,41 @@ export default function DiscCollectionPrivacyPage() {
       </div>
 
       <div className="space-y-2">
+        <H2>Apple Music &amp; Theme Music</H2>
+        <p className="text-muted-foreground">
+          A case can play a theme song from Apple Music. To do this, the app
+          asks your permission to use Apple Music, through Apple&apos;s MusicKit
+          framework. With it, the app searches the Apple Music catalog for a
+          case&apos;s theme, and plays a preview of it or, if you have an Apple
+          Music subscription, the whole song. Searching sends Apple Music the
+          case&apos;s title, and for music its artist, or what you type when you
+          change its theme. Opening someone else&apos;s case in the Gallery does
+          the same with its title when its owner hasn&apos;t chosen a theme.
+        </p>
+        <p className="text-muted-foreground">
+          The app checks whether you have an Apple Music subscription, only to
+          decide whether to play a preview or the whole song. It does not read
+          your music library, your playlists or your listening history.
+        </p>
+        <p className="text-muted-foreground">
+          The theme found or chosen for a case, meaning the song&apos;s Apple Music
+          ID, its ISRC (a standard code for the recording), its title and its
+          artist, or your choice of No Music, is saved with the case and syncs
+          through your own iCloud like the rest of your collection.
+        </p>
+        <p className="text-muted-foreground">
+          To make a case&apos;s background move with its music, the app analyzes
+          the preview&apos;s audio on your device, in memory. That audio and what
+          is worked out from it are never stored or sent anywhere.
+        </p>
+        <p className="text-muted-foreground">
+          When a whole song plays, its title, artist and artwork appear on your
+          Lock Screen and in Control Center through Apple&apos;s Now Playing, as
+          with any music app.
+        </p>
+      </div>
+
+      <div className="space-y-2">
         <H2>iCloud &amp; Sync</H2>
         <p className="text-muted-foreground">
           Disc Collection uses Apple&apos;s CloudKit to sync your collection
@@ -148,6 +183,11 @@ export default function DiscCollectionPrivacyPage() {
           opening, a short silent video of the 3D case is made on your device
           and published with it, along with a still picture from its first
           frame. It shows nothing beyond the case&apos;s own photos.
+        </p>
+        <p className="text-muted-foreground">
+          If you have chosen a theme for a case, its Apple Music ID, ISRC, title
+          and artist, or your choice of No Music, are published with the case,
+          so others can hear its theme in the Gallery.
         </p>
         <p className="text-muted-foreground">
           If you have added what you paid for a case, that price and its
@@ -341,9 +381,10 @@ export default function DiscCollectionPrivacyPage() {
       <div className="space-y-2">
         <H2>Artwork &amp; Trademarks</H2>
         <p className="text-muted-foreground">
-          Disc Collection does not include or provide any cover art. Every case
-          in the app shows photos taken by the person who owns that copy. The
-          artwork in those photos belongs to its copyright holders.
+          Every case in the app shows photos taken by the person who owns that
+          copy. The artwork in those photos belongs to its copyright holders.
+          Disc Collection does not provide cover art for cases. Album artwork
+          shown with a theme comes from Apple Music.
         </p>
         <p className="text-muted-foreground">
           Disc Collection is not affiliated with or endorsed by any game
@@ -365,8 +406,8 @@ export default function DiscCollectionPrivacyPage() {
         </p>
         <p className="text-muted-foreground">
           It uses Apple&apos;s first-party services and frameworks, including
-          SwiftData, CloudKit, VisionKit, Vision, ARKit, AVFoundation, Sensitive Content Analysis and
-          the Apple Push Notification service.
+          SwiftData, CloudKit, VisionKit, Vision, ARKit, AVFoundation, Sensitive Content Analysis,
+          MusicKit and Apple Music, and the Apple Push Notification service.
           These are governed by Apple&apos;s own privacy policies and security
           practices.
         </p>
