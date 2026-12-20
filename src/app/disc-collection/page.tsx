@@ -20,7 +20,7 @@ import { Reveal } from "./_components/Reveal";
 import { APP_STORE_URL, VERSION, WHATS_NEW } from "./_lib/disc-data";
 
 export const metadata: Metadata = {
-  title: "Disc Collection",
+  title: "Disc Collection for iOS",
   description:
     "A photo is flat. Your case isn't. Take two photos of a game, movie or CD you own and get it back as a 3D case you can open, with the disc and the booklet inside.",
 };
@@ -83,7 +83,7 @@ export default function DiscCollectionPage() {
             <div>
               <div className="dc-rv flex flex-wrap items-center gap-3 text-[13px] font-semibold">
                 <Image src={icon} alt="" width={36} height={36} className="h-9 w-9" priority />
-                Disc Collection
+                Disc Collection for iOS
                 <a href="#whats-new" className="dc-link rounded-full px-2.5 py-1 text-[11.5px] shadow-[inset_0_0_0_1.5px_var(--dc-accent)]">
                   <span className="dc-accent">{VERSION}</span>&nbsp;·&nbsp;Theme Music
                   <Chevron />
@@ -256,6 +256,9 @@ export default function DiscCollectionPage() {
                 <CopyEmail className="dc-pill" icon={<EmailIcon className="h-4 w-4" />} />
                 <Link href="/disc-collection/privacy" className="dc-pill">
                   Privacy Policy
+                </Link>
+                <Link href="/disc-collection/android" className="dc-pill">
+                  For Android
                 </Link>
               </div>
             </div>
