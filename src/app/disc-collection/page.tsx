@@ -20,7 +20,7 @@ import { Reveal } from "./_components/Reveal";
 import { APP_STORE_URL, VERSION, WHATS_NEW } from "./_lib/disc-data";
 
 export const metadata: Metadata = {
-  title: "Disc Collection for iOS",
+  title: "Disc Collection",
   description:
     "A photo is flat. Your case isn't. Take two photos of a game, movie or CD you own and get it back as a 3D case you can open, with the disc and the booklet inside.",
 };
@@ -83,7 +83,7 @@ export default function DiscCollectionPage() {
             <div>
               <div className="dc-rv flex flex-wrap items-center gap-3 text-[13px] font-semibold">
                 <Image src={icon} alt="" width={36} height={36} className="h-9 w-9" priority />
-                Disc Collection for iOS
+                Disc Collection
                 <a href="#whats-new" className="dc-link rounded-full px-2.5 py-1 text-[11.5px] shadow-[inset_0_0_0_1.5px_var(--dc-accent)]">
                   <span className="dc-accent">{VERSION}</span>&nbsp;·&nbsp;Theme Music
                   <Chevron />
@@ -102,7 +102,7 @@ export default function DiscCollectionPage() {
               <div className="dc-rv mt-9 flex flex-wrap items-center gap-5" style={rv(260)}>
                 <AppStoreBadge />
                 <p className="dc-caps leading-relaxed">
-                  iPhone · iPad
+                  iPhone · iPad · Android
                   <br />
                   No ads · No tracking
                 </p>
@@ -257,9 +257,6 @@ export default function DiscCollectionPage() {
                 <Link href="/disc-collection/privacy" className="dc-pill">
                   Privacy Policy
                 </Link>
-                <Link href="/disc-collection/android" className="dc-pill">
-                  For Android
-                </Link>
               </div>
             </div>
             <p className="mt-10 border-t border-[var(--dc-line)] pt-6 text-[11px] leading-relaxed text-[var(--dc-faint)]">
@@ -269,7 +266,7 @@ export default function DiscCollectionPage() {
               from Apple Music. PlayStation, Xbox, Wii, GameCube, Nintendo Switch, Nintendo
               DS, Nintendo 3DS, Blu-ray, DVD and other names are trademarks of their owners, used only to
               identify what a case is. Apple Music is a trademark of Apple Inc., registered in the U.S.
-              and other countries.
+              and other countries. Google Play and Android are trademarks of Google LLC.
             </p>
           </div>
         </footer>
