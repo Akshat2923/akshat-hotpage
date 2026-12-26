@@ -21,7 +21,8 @@ export default function ScrapbookPrivacyPage() {
         Pop-Up Scrapbook turns your photos into pop-up books. The short version:{" "}
         <strong>
           I don&apos;t collect anything. Your books stay on your devices and in
-          your own iCloud, and I can&apos;t see them.
+          iCloud. Only you, and anyone you invite to a book, can see it. I
+          can&apos;t.
         </strong>
       </p>
 
@@ -43,16 +44,17 @@ export default function ScrapbookPrivacyPage() {
       <div className="space-y-2">
         <H2>Your Photos</H2>
         <p className="text-muted-foreground">
-          You choose photos with Apple&apos;s photo picker, so Pop-Up Scrapbook only
-          gets the ones you pick and never sees the rest of your library. You
-          can also send it photos from another app&apos;s share sheet. Those
-          wait in a folder on your device until you next open Pop-Up Scrapbook, and are
-          removed from it once they&apos;re in a book.
+          You choose photos with Apple&apos;s photo picker, so Pop-Up Scrapbook
+          only gets the ones you pick and never sees the rest of your library.
+          You can also send it photos from another app&apos;s share sheet. Those
+          wait in a folder on your device until you next open Pop-Up Scrapbook,
+          and are removed from it once they&apos;re in a book.
         </p>
         <p className="text-muted-foreground">
           Finding and cutting out what&apos;s in a photo happens on your device,
           with Apple&apos;s Vision framework. What goes into your book is a
-          copy. Your original photos aren&apos;t changed.
+          copy. Your original photos aren&apos;t changed, and they aren&apos;t
+          shared when you share a book.
         </p>
       </div>
 
@@ -64,8 +66,58 @@ export default function ScrapbookPrivacyPage() {
           in to iCloud, they also sync to your other devices through your own
           private iCloud database, using Apple&apos;s CloudKit. That&apos;s part
           of your iCloud account and covered by Apple&apos;s privacy policy. I
-          have no access to it, and Pop-Up Scrapbook has no server or account of its
-          own.
+          have no access to it, and Pop-Up Scrapbook has no server or account of
+          its own.
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <H2>Books You Share</H2>
+        <p className="text-muted-foreground">
+          A book is private until you invite someone to it. Sharing uses
+          Apple&apos;s iCloud sharing, and only the people you invite can open
+          the book.
+        </p>
+        <p className="text-muted-foreground">
+          <strong>What they get.</strong>{" "}
+          Everyone in a book can see everything in it: its title and cover, the
+          photos, and what&apos;s drawn and written, including anything added
+          later. They can add to it, change it, and take photos off. The
+          invitation shows the book&apos;s title and cover. Your other books
+          stay private.
+        </p>
+        <p className="text-muted-foreground">
+          <strong>What you see about each other.</strong>{" "}
+          The app shows the names of the people in a book, which come from
+          iCloud. If iCloud doesn&apos;t give a name, it shows the email address
+          or phone number they were invited with. While someone&apos;s drawing
+          on a page, the others can see who and where. To do that, the app keeps
+          a short note in the book&apos;s iCloud data, with a random ID for the
+          device, and removes it afterwards.
+        </p>
+        <p className="text-muted-foreground">
+          <strong>Where it&apos;s kept.</strong>{" "}
+          A shared book is stored in the iCloud account of the person who made
+          it, along with what everyone adds to it. Each person in it also has a
+          copy on their own devices. I can&apos;t see any of it.
+        </p>
+        <p className="text-muted-foreground">
+          <strong>Stopping.</strong>{" "}
+          If you made the book, you can remove people or stop sharing it at any
+          time. If you were invited, you can leave. What you added stays in the
+          book. Anyone who&apos;s removed, or whose book stops being shared,
+          keeps a copy of it as it was, so only invite people you&apos;re happy
+          to share it with.
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <H2>Notifications</H2>
+        <p className="text-muted-foreground">
+          If you allow them, notifications tell you when someone adds photos to
+          a book you share, or draws in it. They&apos;re written on your device,
+          from what has just synced. You can turn them off in the app&apos;s
+          settings or in the Settings app.
         </p>
       </div>
 
@@ -87,7 +139,9 @@ export default function ScrapbookPrivacyPage() {
           don&apos;t sell or share your data, because I don&apos;t have it. If
           you&apos;ve chosen in your device&apos;s settings to share analytics
           with app developers, Apple may send me crash reports and usage
-          statistics that don&apos;t identify you.
+          statistics that don&apos;t identify you. Apple also shows me technical
+          logs of the app&apos;s requests to iCloud, such as errors. They
+          don&apos;t include what&apos;s in your books.
         </p>
       </div>
 
@@ -96,14 +150,23 @@ export default function ScrapbookPrivacyPage() {
         <p className="text-muted-foreground">
           Deleting a book deletes everything in it. If it syncs with iCloud,
           it&apos;s deleted there and from your other devices too, the next time
-          each one syncs. This can&apos;t be undone.
+          each one syncs. This can&apos;t be undone. If you&apos;d shared it,
+          the other people in it each keep a copy of their own, which I
+          can&apos;t delete for you.
+        </p>
+        <p className="text-muted-foreground">
+          If someone shared a book with you, you can leave it, with or without
+          keeping a copy. The book stays with the person who made it, including
+          what you added. To have something of yours taken out, remove it before
+          you leave, or ask them.
         </p>
         <p className="text-muted-foreground">
           Deleting the app removes your books from that device. Any that synced
-          stay in your iCloud, and come back if you install Pop-Up Scrapbook again. To
-          remove those too, delete Scrapbook&apos;s data from your iCloud storage
-          in the Settings app. If you don&apos;t use iCloud, your books are only
-          on your device, and deleting the app deletes them for good.
+          stay in iCloud, and come back if you install Pop-Up Scrapbook again.
+          To remove your own from iCloud too, delete Scrapbook&apos;s data from
+          your iCloud storage in the Settings app. That also ends any sharing of
+          them. If you don&apos;t use iCloud, your books are only on your
+          device, and deleting the app deletes them for good.
         </p>
       </div>
 
