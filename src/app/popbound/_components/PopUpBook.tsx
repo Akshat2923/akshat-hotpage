@@ -13,6 +13,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import icon from "@/assets/popbound/icon.png";
 import { END, LEDE, SPREADS, TITLE, type Card } from "../_lib/popbound-data";
 import { along, clamp, mix, place, screensFor, scrollLength, smooth, stand, turnsAt, type Panel, type Vec } from "../_lib/fold";
 import { StoreLink } from "./StoreLink";
@@ -405,7 +406,10 @@ export function PopUpBook() {
         <div data-block className="pb-block pb-block-front" onFocus={() => goTo(0)}>
           <h1 className="pb-h1">{TITLE}</h1>
           <p className="pb-lede mt-4 md:mt-6">{LEDE}</p>
-          <StoreLink className="mt-4 md:mt-7" />
+          <div className="mt-4 flex items-center justify-center gap-3 md:mt-7 md:justify-start">
+            <Image src={icon} alt="Popbound's app icon" width={52} height={52} priority />
+            <StoreLink />
+          </div>
         </div>
         {SPREADS.map(({ words, body, pictures }) => (
           <div key={words[0]} data-block className="pb-block pb-block-spread" style={{ opacity: 0 }}>
