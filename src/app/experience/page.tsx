@@ -313,15 +313,15 @@ export default function Page() {
                 <CardTitle className="flex items-center gap-2">
                   <Image
                     src={popbound}
-                    alt="Spines of books made in Popbound"
+                    alt="Spines of books made in Pop-Up Scrapbook"
                     width={32}
                     height={32}
                     className="rounded-md"
                   />
-                  Popbound
+                  Pop-Up Scrapbook
                 </CardTitle>
                 <CardDescription>
-                  Your photos, standing up. Popbound cuts out your photos and
+                  Your photos, standing up. Pop-Up Scrapbook cuts out your photos and
                   stands them up in 3D pop-up books that you bind, draw in and
                   keep on a shelf. On iPhone Duo, opening your phone opens the
                   book.

@@ -15,7 +15,7 @@ import tower from "@/assets/popbound/tower.jpg";
 export const APP_STORE_URL: string | null = null;
 
 export const TITLE = "Your photos, standing up.";
-export const LEDE = "Popbound turns your photos into pop-up books that you bind, draw in and keep on a shelf.";
+export const LEDE = "Pop-Up Scrapbook turns your photos into pop-up books that you bind, draw in and keep on a shelf.";
 
 /** A screenshot standing in a spread. Sizes are shares of a page. */
 export type Card = {
@@ -45,25 +45,25 @@ export const SPREADS: Spread[] = [
   {
     words: ["Open the book.", "Up they pop."],
     body: ["Your photos stand up as the pages part.", "On iPhone Duo, opening your phone opens the book."],
-    pictures: "An open book in Popbound, with a photo of a dog by a lake, and the dog cut out twice more, standing up from its pages.",
+    pictures: "An open book in Pop-Up Scrapbook, with a photo of a dog by a lake, and the dog cut out twice more, standing up from its pages.",
     cards: [{ image: percy, width: 1.5, foot: 0.5, corner: 0.012 }],
   },
   {
     words: ["Cut out", "anything."],
-    body: ["Popbound finds the subject and cuts it out for you.", "Or take the scissors and go around it yourself."],
-    pictures: "Cut It Out in Popbound, with scissors partway around a dog with a tennis ball in a photo.",
+    body: ["Pop-Up Scrapbook finds the subject and cuts it out for you.", "Or take the scissors and go around it yourself."],
+    pictures: "Cut It Out in Pop-Up Scrapbook, with scissors partway around a dog with a tennis ball in a photo.",
     cards: [{ image: cutOut, height: 0.8, foot: 0.62, corner: 0.03 }],
   },
   {
     words: ["Bind it", "your way."],
     body: ["Linen or leather, gold foil or rainbow, your own photo on the cover.", "Then draw on any page."],
-    pictures: "The book designer in Popbound, with a teal linen book above its choices of style, cover, lettering and binding.",
+    pictures: "The book designer in Pop-Up Scrapbook, with a teal linen book above its choices of style, cover, lettering and binding.",
     cards: [{ image: design, height: 0.84, foot: 0.62, corner: 0.09 }],
   },
   {
     words: ["Keep them on", "a shelf."],
     body: ["Or pile them into a tower.", "Then turn on gravity, tilt your phone, and down they come."],
-    pictures: "A collection of books in Popbound, as a wall of covers and as a tower of spines.",
+    pictures: "A collection of books in Pop-Up Scrapbook, as a wall of covers and as a tower of spines.",
     cards: [
       { image: fronts, width: 1.2, foot: 0.52, corner: 0.03 },
       { image: tower, height: 0.54, foot: 0.74, across: 0.54, corner: 0.1 },

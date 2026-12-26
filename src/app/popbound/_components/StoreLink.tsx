@@ -8,9 +8,9 @@ export function StoreLink({ className = "" }: { className?: string }) {
   const images = (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={badge("black")} alt="Download Popbound on the App Store" width={156} height={52} className="h-[52px] w-auto dark:hidden" />
+      <img src={badge("black")} alt="Download Pop-Up Scrapbook on the App Store" width={156} height={52} className="h-[52px] w-auto dark:hidden" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={badge("white")} alt="Download Popbound on the App Store" width={156} height={52} className="hidden h-[52px] w-auto dark:block" />
+      <img src={badge("white")} alt="Download Pop-Up Scrapbook on the App Store" width={156} height={52} className="hidden h-[52px] w-auto dark:block" />
     </>
   );
   if (!APP_STORE_URL) return <div className={`inline-block ${className}`}>{images}</div>;

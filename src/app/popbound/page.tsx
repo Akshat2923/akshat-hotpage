@@ -9,7 +9,7 @@ import { PopUpBook } from "./_components/PopUpBook";
 import { LEDE } from "./_lib/popbound-data";
 
 export const metadata: Metadata = {
-  title: "Popbound",
+  title: "Pop-Up Scrapbook",
   description: `Your photos, standing up. ${LEDE}`,
 };
 

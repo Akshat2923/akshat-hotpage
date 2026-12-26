@@ -311,7 +311,7 @@ export function PopUpBook() {
           }}
         >
           <div className="pb-foil">
-            <b>Popbound</b>
+            <b>Scrapbook</b>
             {isFront && <em>A pop-up book of your photos</em>}
           </div>
           <i className="pb-shade" />
@@ -329,7 +329,7 @@ export function PopUpBook() {
       ref={section}
       className="pb-book-scroll relative"
       style={{ height: `${(scrollLength(TURNS) + 1) * 100}svh` }}
-      aria-label="Popbound"
+      aria-label="Pop-Up Scrapbook"
     >
       <div ref={stage} className="sticky top-0 h-[100svh] overflow-hidden" style={{ "--raise": px(size?.raise ?? 0) } as React.CSSProperties}>
         {Array.from({ length: TURNS + 1 }, (_, i) => (
@@ -407,7 +407,7 @@ export function PopUpBook() {
           <h1 className="pb-h1">{TITLE}</h1>
           <p className="pb-lede mt-4 md:mt-6">{LEDE}</p>
           <div className="mt-4 flex items-center justify-center gap-3 md:mt-7 md:justify-start">
-            <Image src={icon} alt="Popbound's app icon" width={52} height={52} priority />
+            <Image src={icon} alt="Pop-Up Scrapbook's app icon" width={52} height={52} priority />
             <StoreLink />
           </div>
         </div>
