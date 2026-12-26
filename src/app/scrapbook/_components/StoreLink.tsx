@@ -1,4 +1,4 @@
-import { APP_STORE_URL } from "../_lib/popbound-data";
+import { APP_STORE_URL } from "../_lib/scrapbook-data";
 
 const badge = (color: "black" | "white") =>
   `https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/${color}/en-us`;

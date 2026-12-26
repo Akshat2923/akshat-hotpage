@@ -139,6 +139,6 @@ const STYLES = `
   }
 `;
 
-export function PopboundPalette() {
+export function ScrapbookPalette() {
   return <style dangerouslySetInnerHTML={{ __html: STYLES }} />;
 }

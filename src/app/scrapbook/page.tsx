@@ -4,9 +4,9 @@ import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailIcon from "@mui/icons-material/Email";
 import { CopyEmail } from "@/components/CopyEmail";
-import { PopboundPalette } from "./_components/PopboundPalette";
+import { ScrapbookPalette } from "./_components/ScrapbookPalette";
 import { PopUpBook } from "./_components/PopUpBook";
-import { LEDE } from "./_lib/popbound-data";
+import { LEDE } from "./_lib/scrapbook-data";
 
 export const metadata: Metadata = {
   title: "Pop-Up Scrapbook",
@@ -18,10 +18,10 @@ const LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/akshatsaladi/", Icon: LinkedInIcon },
 ];
 
-export default function PopboundPage() {
+export default function ScrapbookPage() {
   return (
     <>
-      <PopboundPalette />
+      <ScrapbookPalette />
       <div
         className="pb-page-root relative -mb-10 overflow-x-clip"
         // Up under the site's bar, so the first screen is all book. Enough for the bar's two rows on
@@ -42,7 +42,7 @@ export default function PopboundPage() {
                   </a>
                 ))}
                 <CopyEmail className="pb-pill" icon={<EmailIcon className="h-4 w-4" />} />
-                <Link href="/popbound/privacy" className="pb-pill">
+                <Link href="/scrapbook/privacy" className="pb-pill">
                   Privacy Policy
                 </Link>
               </div>

@@ -13,8 +13,8 @@
 
 import * as React from "react";
 import Image from "next/image";
-import icon from "@/assets/popbound/icon.png";
-import { END, LEDE, SPREADS, TITLE, type Card } from "../_lib/popbound-data";
+import icon from "@/assets/scrapbook/icon.png";
+import { END, LEDE, SPREADS, TITLE, type Card } from "../_lib/scrapbook-data";
 import { along, clamp, mix, place, screensFor, scrollLength, smooth, stand, turnsAt, type Panel, type Vec } from "../_lib/fold";
 import { StoreLink } from "./StoreLink";
 

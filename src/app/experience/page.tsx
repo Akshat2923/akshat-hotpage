@@ -16,7 +16,7 @@ import aep from "@/assets/images/AEP logo.svg.png";
 import fog from "@/assets/images/FogIcon-watchOS-Default-129x129@2x.png";
 import zoomie from "@/assets/images/ZoomieSpike-watchOS-Default-129@2x.png";
 import discCollection from "@/assets/Disc-Collection/Disc Collection-iOS-ClearLight-128@3x.png";
-import popbound from "@/assets/popbound/thumbnail.jpg";
+import scrapbook from "@/assets/scrapbook/thumbnail.jpg";
 import {
   Card,
   CardContent,
@@ -305,14 +305,14 @@ export default function Page() {
         <H2>Projects</H2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <Link
-            href="/popbound"
+            href="/scrapbook"
             className="block md:col-span-2 md:w-full w-[350px]"
           >
             <Card className="h-full w-full cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:scale-95 active:shadow-inner">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Image
-                    src={popbound}
+                    src={scrapbook}
                     alt="Spines of books made in Pop-Up Scrapbook"
                     width={32}
                     height={32}

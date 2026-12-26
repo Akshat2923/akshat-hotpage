@@ -2,11 +2,11 @@
 // a cover, one spread for each entry in SPREADS, and a back cover.
 
 import type { StaticImageData } from "next/image";
-import percy from "@/assets/popbound/percy.jpg";
-import cutOut from "@/assets/popbound/cut-out.jpg";
-import design from "@/assets/popbound/design.jpg";
-import fronts from "@/assets/popbound/fronts.jpg";
-import tower from "@/assets/popbound/tower.jpg";
+import percy from "@/assets/scrapbook/percy.jpg";
+import cutOut from "@/assets/scrapbook/cut-out.jpg";
+import design from "@/assets/scrapbook/design.jpg";
+import fronts from "@/assets/scrapbook/fronts.jpg";
+import tower from "@/assets/scrapbook/tower.jpg";
 
 /**
  * The App Store link. The badge shows either way, but can't be clicked until this is set:

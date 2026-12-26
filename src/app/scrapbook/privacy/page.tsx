@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Privacy Policy for the Pop-Up Scrapbook app.",
 };
 
-export default function PopboundPrivacyPage() {
+export default function ScrapbookPrivacyPage() {
   return (
     <section className="max-w-2xl space-y-8">
       <div className="space-y-1">
