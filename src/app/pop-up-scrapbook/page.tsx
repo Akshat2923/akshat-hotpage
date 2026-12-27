@@ -42,7 +42,7 @@ export default function ScrapbookPage() {
                   </a>
                 ))}
                 <CopyEmail className="pb-pill" icon={<EmailIcon className="h-4 w-4" />} />
-                <Link href="/scrapbook/privacy" className="pb-pill">
+                <Link href="/pop-up-scrapbook/privacy" className="pb-pill">
                   Privacy Policy
                 </Link>
               </div>

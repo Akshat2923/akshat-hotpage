@@ -305,7 +305,7 @@ export default function Page() {
         <H2>Projects</H2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <Link
-            href="/scrapbook"
+            href="/pop-up-scrapbook"
             className="block md:col-span-2 md:w-full w-[350px]"
           >
             <Card className="h-full w-full cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:scale-95 active:shadow-inner">
