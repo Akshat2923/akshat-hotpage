@@ -72,6 +72,6 @@ export const SPREADS: Spread[] = [
 ];
 
 export const END = {
-  title: "Yours alone.",
-  body: "No account, no ads, no tracking. Your books sync only through your own iCloud.",
+  title: "Yours, and whoever you invite.",
+  body: "No account, no ads, no tracking. Books sync through iCloud, and only people you invite can open a shared one.",
 };
