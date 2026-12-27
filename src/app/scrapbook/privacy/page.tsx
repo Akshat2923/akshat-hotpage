@@ -90,10 +90,11 @@ export default function ScrapbookPrivacyPage() {
           <strong>What you see about each other.</strong>{" "}
           The app shows the names of the people in a book, which come from
           iCloud. If iCloud doesn&apos;t give a name, it shows the email address
-          or phone number they were invited with. While someone&apos;s drawing
-          on a page, the others can see who and where. To do that, the app keeps
-          a short note in the book&apos;s iCloud data, with a random ID for the
-          device, and removes it afterwards.
+          or phone number they were invited with. While you have a shared book
+          open, the others can see that you&apos;re in it, and which page
+          you&apos;re drawing on. To do that, the app keeps a short note in the
+          book&apos;s iCloud data, with a random ID for the device, and removes
+          it afterwards.
         </p>
         <p className="text-muted-foreground">
           <strong>Where it&apos;s kept.</strong>{" "}
