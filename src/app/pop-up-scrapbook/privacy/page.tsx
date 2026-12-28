@@ -13,7 +13,7 @@ export default function ScrapbookPrivacyPage() {
       <div className="space-y-1">
         <H1>Privacy Policy</H1>
         <p className="text-sm text-muted-foreground">
-          Pop-Up Scrapbook — Last updated: December 26, 2026
+          Pop-Up Scrapbook — Last updated: December 27, 2026
         </p>
       </div>
 
@@ -49,6 +49,12 @@ export default function ScrapbookPrivacyPage() {
           You can also send it photos from another app&apos;s share sheet. Those
           wait in a folder on your device until you next open Pop-Up Scrapbook,
           and are removed from it once they&apos;re in a book.
+        </p>
+        <p className="text-muted-foreground">
+          You can take photos with the camera, too, if you allow it. The
+          camera is only used while you&apos;re taking one. The photo
+          goes in your book, and is saved to your photo library as well if
+          you allow that.
         </p>
         <p className="text-muted-foreground">
           Finding and cutting out what&apos;s in a photo happens on your device,
@@ -109,6 +115,20 @@ export default function ScrapbookPrivacyPage() {
           book. Anyone who&apos;s removed, or whose book stops being shared,
           keeps a copy of it as it was, so only invite people you&apos;re happy
           to share it with.
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <H2>The Widget</H2>
+        <p className="text-muted-foreground">
+          If you add the Pop-Up Scrapbook widget, it shows your books on
+          your Home Screen, open to their photos if you choose, so
+          anyone who can see your screen can see them. The app keeps
+          small pictures of your books in a folder on your device for
+          the widget, whether or not you&apos;ve added one. They
+          aren&apos;t sent anywhere, and a book&apos;s pictures are
+          removed after you delete it, the next time the app updates
+          them.
         </p>
       </div>
 
