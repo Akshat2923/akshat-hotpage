@@ -16,7 +16,7 @@ import aep from "@/assets/images/AEP logo.svg.png";
 import fog from "@/assets/images/FogIcon-watchOS-Default-129x129@2x.png";
 import zoomie from "@/assets/images/ZoomieSpike-watchOS-Default-129@2x.png";
 import discCollection from "@/assets/Disc-Collection/Disc Collection-iOS-ClearLight-128@3x.png";
-import scrapbook from "@/assets/scrapbook/thumbnail.jpg";
+import scrapbook from "@/assets/scrapbook/icon.png";
 import {
   Card,
   CardContent,
@@ -313,7 +313,7 @@ export default function Page() {
                 <CardTitle className="flex items-center gap-2">
                   <Image
                     src={scrapbook}
-                    alt="Spines of books made in Pop-Up Scrapbook"
+                    alt="Pop-Up Scrapbook app icon"
                     width={32}
                     height={32}
                     className="rounded-md"
